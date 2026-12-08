@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es-DO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#006432"><title>Arma tu combo · Occidental Mall</title><meta name="description" content="Menú interactivo de Occidental Mall."><meta name="robots" content="noindex">
+<style>
+:root{--green:#06432c;--leaf:#006432;--lime:#d5e734;--red:#ba282b;--ink:#17251b;--muted:#4d6355;--paper:#f6f4ec;--line:#dce4d9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #98580a;outline-offset:4px}[hidden]{display:none!important}.wrap{width:min(100% - 32px,1000px);margin:auto}.hero{background:var(--green);color:white;overflow:hidden}.hero .wrap{position:relative;padding:22px 0 30px}.label{display:inline-block;background:var(--lime);color:#183318;font-size:.75rem;font-weight:850;letter-spacing:.05em;padding:4px 9px;border-radius:6px}.overline{font-size:.78rem;letter-spacing:.14em;font-weight:750;margin:16px 0 1px}.hero h1{font-family:Georgia,serif;font-size:clamp(2.4rem,7vw,4.3rem);letter-spacing:-.055em;line-height:1.02;margin:7px 0 9px;position:relative}.hero p:last-child{margin:0;color:#e5eee3;position:relative;max-width:390px}.decor{position:absolute;right:12px;top:25px;width:190px;height:190px;border:2px solid #6b9b79;border-radius:50%;opacity:.4;transform:rotate(-20deg)}.decor:before,.decor:after{content:"";position:absolute;inset:14px;border:2px dashed #93ae8d;border-radius:50%}.decor:after{inset:52px;border:0;background:radial-gradient(circle at 20% 30%,#d5e734 0 5px,transparent 6px),radial-gradient(circle at 70% 38%,#d5e734 0 8px,transparent 9px),radial-gradient(circle at 42% 80%,#d5e734 0 6px,transparent 7px)}.demo{font-size:.85rem;color:#654e24;background:#fbebbc;border:1px solid #eed695;padding:8px 11px;border-radius:8px;margin:14px 0 17px}.layout{display:grid;gap:20px;padding-bottom:30px;align-items:start}.section{margin:0 0 20px}.section h2,.summary h2{margin:0 0 7px;font-size:1.2rem;letter-spacing:-.02em}.rows{display:grid;gap:7px}.item{display:flex;align-items:center;gap:8px;justify-content:space-between;background:white;border:1px solid var(--line);border-radius:12px;padding:10px 11px}.item strong,.line strong{display:block}.price{color:var(--muted);font-size:.88rem}.stepper{display:flex;align-items:center;gap:5px;flex:none}.stepper button{border:1px solid #bdd1c0;background:#edf6ee;color:var(--green);font-size:1.25rem;font-weight:800;border-radius:9px;width:44px;min-height:44px;line-height:1}.stepper button[data-delta="1"]{background:var(--leaf);border-color:var(--leaf);color:white}.stepper button:disabled{opacity:.4;cursor:default}.qty{min-width:20px;text-align:center;font-weight:750}.summary,.receipt{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.empty,.muted{color:var(--muted);font-size:.9rem}.summary .empty{margin:8px 0}.lines{list-style:none;padding:0;margin:7px 0}.line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #edf0eb}.line:last-child{border:0}.line b,.total b{white-space:nowrap}.total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px dashed #b7c6b8;margin-top:11px;padding-top:10px;font-weight:750}.total b{font-size:1.35rem}.primary,.secondary,.plain{width:100%;min-height:48px;border:0;border-radius:10px;font-weight:800}.primary{background:var(--red);color:white;margin-top:10px}.primary:disabled{background:#eceee9;color:#58655a;cursor:default}.secondary{background:#e5f0e6;color:var(--green)}.plain{background:transparent;color:var(--green);text-decoration:underline}.billbar{display:none}.cash{padding:22px 0}.cash h1{font-family:Georgia,serif;font-size:2.3rem;line-height:1.06;margin:10px 0 13px}.cash .receipt{max-width:545px;margin:auto}.notice{color:#802324;background:#fceae3;padding:8px;border-radius:8px;font-weight:700;font-size:.86rem}.cash .line{font-size:1.05rem;padding:10px 0}.cash .total b{font-size:1.55rem}.actions{margin-top:16px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:760px){.layout{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}.summary{position:sticky;top:16px}.hero .wrap{padding:26px 0 38px}}
+@media(max-width:759px){.decor{right:-72px;top:17px}.layout{padding-bottom:calc(115px + env(safe-area-inset-bottom))}.billbar{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff;border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));z-index:2}.billbar small,.billbar b{display:block;white-space:nowrap}.billbar small{font-size:.78rem;color:var(--muted)}.billbar button{width:auto;margin:0;padding:0 14px}.hero p:last-child{max-width:255px}}
+.section{margin-bottom:9px;border:1px solid var(--line);border-radius:13px;background:#fff}.section>summary{min-height:49px;cursor:pointer;padding:11px 13px;font-size:1.05rem;font-weight:800;color:var(--green)}.section[open]>summary{background:#edf3eb;border-radius:12px 12px 0 0}.section .rows{padding:7px}.section .item{border-color:#e1e8dd;align-items:end}.item-info{min-width:0;flex:1;overflow-wrap:anywhere}.desc{margin:3px 0 4px;color:var(--muted);font-size:.79rem;line-height:1.35}.size{width:min(100%,230px);min-height:42px;margin:4px 0 2px;padding:5px 6px;border:1px solid #bbcbbd;border-radius:8px;background:#fbfdfb;color:var(--ink);font:inherit;font-size:16px}.pending{color:#862524;font-weight:700}.promos{padding:12px 14px;margin:12px 0 0;border:1px dashed #c5d1c1;border-radius:12px}.promos h2,.promos p{margin:0}.promos h2{font-size:1.03rem}.promos p{font-size:.86rem;color:var(--muted)}
+.pizza-maker{border:1px solid #bbd1bf;background:white;border-radius:16px;padding:15px;margin-bottom:17px;box-shadow:0 3px 12px #0824150c}.maker-label{margin:0;color:var(--leaf);font-size:.74rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.pizza-maker h2{margin:1px 0 5px;font-size:1.45rem;line-height:1.2}.help{font-size:.88rem;color:var(--muted);margin:0 0 12px}.maker-grid{display:grid;gap:10px}.maker-field label,.maker-field legend{font-weight:750;font-size:.9rem}.maker-field select{display:block;width:100%;background:#fbfdfb;color:var(--ink);border:1px solid #bdcfc0;border-radius:9px;padding:8px;min-height:44px;font:inherit;margin-top:4px}.maker-fieldset{margin:0;padding:0;border:0;min-width:0}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}.mode-options label{border:1px solid #bdcfc0;border-radius:8px;padding:8px;font-size:.91rem;min-height:42px;display:flex;align-items:center;gap:5px}.mode-options label:has(input:checked){color:var(--green);background:#e9f4e8;border-color:#6c9d77}.pizza-maker input{accent-color:var(--leaf)}.maker-extras{border:1px solid var(--line);border-radius:9px;margin-top:12px}.maker-extras summary{font-weight:750;font-size:.92rem;cursor:pointer;padding:10px;color:var(--green)}.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 10px;padding:0 10px 6px}.extra-grid label{min-height:40px;display:flex;align-items:center;gap:5px;font-size:.85rem;line-height:1.2}.maker-details{margin:9px 0 4px;font-weight:750}.pending-msg{font-size:.83rem;background:#fcf0cd;color:#654e24;border:1px solid #f2dda0;padding:7px 8px;border-radius:8px;margin:8px 0 0}.maker-feedback{color:var(--leaf);font-size:.85rem;font-weight:700;margin:5px 0 0;min-height:1.25em}.cash .line b,.summary .line b{white-space:normal;font-size:.89em;text-align:right}.line-meta{font-size:.85rem;color:var(--muted);display:block;margin-top:2px;line-height:1.3}.rm{background:transparent;border:0;color:var(--green);padding:4px 0;text-decoration:underline;min-height:30px;display:block;font-size:.84rem}.line>span{min-width:0}.ball{min-width:72px}.summary .total span,.cash .total span{font-size:.87rem}.total-only-pending{font-size:1rem!important}.billbar b{font-size:.92rem}.group-heading{font-size:1.04rem;margin:0 0 6px;color:var(--green)}@media(min-width:500px){.maker-grid{grid-template-columns:1fr 1fr}.maker-grid .wide{grid-column:1/-1}.extra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.promo-cards{display:grid;gap:8px;margin:9px 0}.promo-card{border:1px solid var(--line);border-radius:10px;background:#fff}.promo-card summary{display:flex;gap:9px;justify-content:space-between;padding:11px 12px;cursor:pointer;align-items:baseline}.promo-card summary strong{color:var(--green)}.promo-card summary b{white-space:nowrap}.promo-card p{margin:4px 0;color:var(--muted);font-size:.88rem}.promo-body{padding:0 12px 12px}.promo-pizza{margin:10px 0;border:1px solid var(--line);background:#f6f9f4;border-radius:8px;padding:8px}.promo-pizza legend{font-weight:750;font-size:.88rem;padding:0 5px}.promo-pizza label,.promo-roll-label{display:block;margin:3px 0;font-size:.88rem;font-weight:700}.promo-card:focus-within{border-color:#91ae96}.promo-card .primary{margin-top:7px}.promo-note{font-size:.8rem}.admin-link{display:inline-block;margin-top:13px;color:#eaf4df;font-weight:800}.sold{color:#842b21;font-size:.86rem}.menu-alert{margin:8px 0}.promo-card strong::before{content:"＋ ";font-weight:500}.promo-card[open] strong::before{content:"− "}
+.menu-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:#e7ebdd;border:1px solid #d8e2d6;border-radius:13px;margin:0 0 13px}.menu-nav button{min-height:48px;border:0;border-radius:9px;padding:4px 5px;font-size:clamp(.78rem,3.55vw,.95rem);font-weight:780;color:#2d4b39;background:transparent;line-height:1.15}.menu-nav [aria-selected=true]{box-shadow:0 1px 3px #0d45252b;background:white;color:var(--green)}.menu-panel:focus-visible{outline:2px solid #98580a;outline-offset:2px}.menu-panel .promos{margin-top:0;background:white;border-style:solid;border-color:var(--line);padding:14px 12px}.menu-panel .promos h2{font-size:1.3rem}.menu-panel .promos>p{margin-top:4px}.menu-panel .pizza-maker{margin-top:0}.menu-panel h2.group-heading{font-size:1.24rem}.cash{padding:12px 0 32px}.cash .receipt{border:1px solid #cbd8ce;padding:0;overflow:hidden;max-width:640px;box-shadow:0 4px 22px #16342013}.receipt-head{background:var(--green);color:white;padding:17px 15px 14px}.receipt-branch{font-weight:750;font-size:.74rem;letter-spacing:.07em;color:#dceaDA;margin:0}.receipt-head h1{font-family:system-ui,sans-serif;letter-spacing:-.04em;margin:5px 0;font-size:clamp(1.65rem,7.6vw,2.3rem)}.cash-status{color:#edf5e9;margin:0;font-size:.84rem}.receipt-content{padding:12px}.receipt-totals{display:flex;align-items:baseline;justify-content:space-between;gap:9px;padding:9px 9px 11px;border-bottom:1px dashed #a8c0ac;background:#f1f5ed;border-radius:9px;margin-bottom:11px}.receipt-totals span{font-size:.88rem;font-weight:760}.receipt-totals b{font-size:clamp(1.25rem,6.1vw,1.75rem);white-space:nowrap;letter-spacing:-.03em;color:var(--green);text-align:right}.receipt-content>p.pending-msg{margin:-5px 0 9px}.cash-cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cash-card{border:1px solid #e0e8df;border-radius:10px;padding:10px 9px}.cash-line-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:7px}.cash-qty{font-weight:850;white-space:nowrap;border-radius:5px;background:#ddecde;color:var(--green);padding:2px 6px}.cash-item{font-size:1.03rem;font-weight:830;line-height:1.25;overflow-wrap:anywhere}.cash-price{font-size:.87rem;font-weight:780;white-space:nowrap;text-align:right}.cash-price-small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}.cash-parts{list-style:none;padding:0 0 0 7px;border-left:2px solid #dce8d9;margin:8px 0 0 6px;display:grid;gap:7px}.cash-part{color:#26362a;overflow-wrap:anywhere}.cash-part strong{font-size:.88rem;color:#16422a;display:block;font-weight:820}.cash-part span{display:block;font-size:.9rem;line-height:1.25}.cash-pending{color:#73351b;font-size:.78rem;background:#fbefda;border-radius:6px;padding:4px 6px;margin:8px 0 0}.receipt-content .actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:14px 0 0}.receipt-content .actions button{font-size:.89rem;padding:4px;line-height:1.2}@media(min-width:480px){.receipt-head,.receipt-content{padding:16px 19px}.cash-card{padding:12px}.cash-item{font-size:1.16rem}}
+/* Identity adapted from the Papa Johns reference supplied by the owner. */
+:root{--green:#006432;--leaf:#006432;--lime:#cddc29;--red:#bd202e;--ink:#202622;--muted:#4c5b51;--paper:#f4f5f3;--line:#dce4dd}
+body{font-family:"Open Sans",system-ui,-apple-system,sans-serif}
+.masthead{border-top:5px solid var(--green);border-bottom:1px solid var(--line);background:#fff}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:65px;padding:8px 0}
+.brand-lockup{display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}
+.brand{font:950 clamp(1.22rem,4.5vw,1.5rem)/1 system-ui,sans-serif;letter-spacing:-.065em;color:var(--red)}
+.branch{font-size:.81rem;font-weight:750;color:#365345;line-height:1.15}
+.admin-link{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0;border:1px solid #d6e3d9;border-radius:10px;background:#f6faf7;color:var(--green)}
+.admin-link:hover{background:#e6f2e9}.admin-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.admin-link svg{width:21px;height:21px;display:block}.hero{background:transparent;color:white;overflow:visible}
+.hero .wrap{background:var(--green);overflow:hidden;border-radius:15px;margin-top:14px;padding:clamp(16px,4vw,32px);isolation:isolate}
+.hero h1{font-family:inherit;font-size:clamp(2rem,6.4vw,3.4rem);letter-spacing:-.055em;font-weight:900;margin:8px 0 4px;max-width:100%;text-wrap:balance}
+.hero .intro{color:#f2f8f3;margin:0;max-width:32ch;font-size:clamp(.91rem,2.7vw,1rem);position:relative}
+.hero .label{background:var(--lime);color:#183318;border-radius:4px;font-size:.68rem}
+.hero .decor{z-index:-1;right:clamp(-120px,calc(30vw - 156px),105px);top:-42px;opacity:.36;width:255px;height:255px}
+.demo{background:#fff;border-color:var(--line);color:#425448;margin:12px 0 14px}
+.menu-nav{background:white;border-color:var(--line);border-radius:12px;gap:4px}.menu-nav button{border-radius:7px}
+.menu-nav [aria-selected=true]{background:#e9f3eb;color:#00582c;box-shadow:inset 0 -3px 0 var(--green)}
+.primary:not(:disabled):hover{background:#a01826}.primary{border-radius:8px}
+.summary{border-top:4px solid var(--green)}.summary h2,.menu-panel h2{font-weight:850;color:#174329}
+.promo-card summary b{color:#941a26}.promo-card[open]{border-color:#a9c5af}.promo-card[open] summary{background:#f5faf6;border-radius:9px 9px 0 0}
+.stepper button[data-delta="1"]:not(:disabled){background:var(--red);border-color:var(--red)}
+@media(max-width:759px){.masthead .wrap{min-height:60px}.hero .wrap{margin-top:10px}.hero .decor{right:-120px;top:-20px}.layout{gap:13px}}
+.catalog-crust{display:block;margin:4px 0 5px;color:var(--green);font-size:.84rem;font-weight:760}.catalog-crust .size{display:block;margin-top:3px}.catalog-price{display:block}
+</style></head>
+<body><div id="builder">
+<header class="masthead"><div class="wrap"><div class="brand-lockup"><strong class="brand">PAPA JOHNS</strong><span class="branch">Occidental Mall</span></div>
+<a id="manage-menu" class="admin-link" href="/gestion" aria-label="Administrar menú" title="Administrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 3h4.2l.46 2.08c.49.18.94.45 1.36.77l2.03-.63 2.1 3.64-1.57 1.45c.06.25.09.52.09.79s-.03.54-.09.79l1.57 1.45-2.1 3.64-2.03-.63c-.42.32-.87.59-1.36.77L14.1 19.2H9.9l-.46-2.08a6.2 6.2 0 0 1-1.36-.77l-2.03.63-2.1-3.64 1.57-1.45a4 4 0 0 1 0-1.58L3.95 8.86l2.1-3.64 2.03.63c.42-.32.87-.59 1.36-.77L9.9 3Z" transform="translate(0 .9)"/><circle cx="12" cy="12" r="2.55"/></svg></a></div></header>
+<div class="hero"><div class="wrap"><div class="decor" aria-hidden="true"></div><span class="label">MENÚ EN PRUEBA</span><h1>Arma tu combo</h1><p class="intro">Elige lo que te gusta y muestra tu selección en caja.</p></div></div>
+<main class="wrap"><p class="pending-msg menu-alert" id="stock-warning" role="status" hidden></p><p class="demo" role="note"><strong>Precios del menú en RD$.</strong> Confirma el total y la disponibilidad en caja.</p><button type="button" class="secondary" id="clear-changed" hidden>Vaciar pedido y usar el menú actualizado</button><div class="layout"><div><nav class="menu-nav" role="tablist" aria-label="Secciones del menú"><button type="button" role="tab" id="tab-promos" aria-selected="true" aria-controls="panel-promos">Combos</button><button type="button" role="tab" id="tab-pizza" aria-selected="false" aria-controls="panel-pizza" tabindex="-1">Arma tu pizza</button><button type="button" role="tab" id="tab-menu" aria-selected="false" aria-controls="panel-menu" tabindex="-1">Menú</button></nav><section class="menu-panel" role="tabpanel" id="panel-promos" aria-labelledby="tab-promos" tabindex="0"><section class="promos" aria-labelledby="promo-title"><h2 id="promo-title">Ofertas y combos</h2><p>Elige los ingredientes permitidos para cada pizza. Puedes añadir los extras de la oferta y, en las grandes, borde.</p><div class="promo-cards" id="promo-cards"></div></section></section><section class="menu-panel" role="tabpanel" id="panel-pizza" aria-labelledby="tab-pizza" tabindex="0" hidden><section class="pizza-maker" aria-labelledby="maker-title">
+<p class="maker-label">Personalízala</p><h2 id="maker-title">Arma tu pizza</h2><p class="help">Elige el tamaño, combínala por mitades y ponle lo que te gusta.</p>
+<div class="maker-grid">
+<div class="maker-field"><label for="maker-size">1. Tamaño</label><select id="maker-size"></select></div>
+<fieldset class="maker-fieldset maker-field"><legend>2. Cómo la quieres</legend><div class="mode-options"><label><input type="radio" name="maker-mode" value="whole" checked> Entera</label><label><input type="radio" name="maker-mode" value="half"> Mitad y mitad</label></div></fieldset>
+<div class="maker-field" id="maker-first-wrap"><label id="maker-first-label" for="maker-first">3. Sabor</label><select id="maker-first"></select></div>
+<div class="maker-field" id="maker-second-wrap" hidden><label for="maker-second">Segunda mitad</label><select id="maker-second"></select></div>
+<div class="maker-field wide" id="maker-crust-wrap" hidden><label for="maker-crust">Borde (solo en grande de 10 porciones)</label><select id="maker-crust"><option value="">Sin borde adicional</option><option value="Borde de queso">Borde de queso · precio por confirmar</option><option value="Borde de Q y P">Borde de Q y P · precio por confirmar</option></select></div>
+</div>
+<details class="maker-extras"><summary>Ingredientes extra</summary><p class="help" style="padding:0 10px">Selecciona los adicionales para esta pizza. Verás los recargos confirmados junto a cada opción.</p><div class="extra-grid" id="maker-extras"></div></details>
+<p class="maker-details" id="maker-subtotal"></p><p class="help" id="maker-half-charge" hidden></p><p class="pending-msg" id="maker-pending" hidden></p>
+<button class="primary" type="button" id="maker-add">Agregar esta pizza</button><p class="maker-feedback" id="maker-feedback" role="status"></p>
+</section></section><section class="menu-panel" role="tabpanel" id="panel-menu" aria-labelledby="tab-menu" tabindex="0" hidden><h2 class="group-heading" style="margin-top:15px">Menú y acompañantes</h2><div id="catalog"></div></section></div><aside class="summary" aria-labelledby="summary-title"><h2 id="summary-title">Tu combo</h2><p class="empty" id="empty">Todavía no has agregado nada.</p><ul class="lines" id="summary-lines"></ul><div class="total"><span id="summary-label">Total estimado</span><b id="summary-total"></b></div><p class="pending-msg" id="summary-note" hidden>Hay cargos por confirmar. Este no es el total final.</p><button class="primary" id="review">Mostrar en caja</button></aside></div></main>
+<div class="billbar" id="bar"><div><small id="bar-count"></small><b id="bar-total"></b></div><button class="primary" id="review-mobile">Mostrar en caja</button></div><p class="sr-only" aria-live="polite" id="live"></p></div>
+<main class="cash wrap" id="cash" hidden><div class="receipt"><header class="receipt-head"><p class="receipt-branch">OCCIDENTAL MALL · MENÚ EN PRUEBA</p><h1 id="cash-title" tabindex="-1">Pedido para caja</h1><p class="cash-status">Solo para mostrar. No enviado ni pagado.</p></header><div class="receipt-content"><div class="receipt-totals"><span id="cash-label">Total estimado</span><b id="cash-total"></b></div><p class="pending-msg" id="cash-note" hidden>Hay cargos por confirmar. Este no es el total final.</p><ul class="cash-cards" id="cash-lines" aria-label="Detalle del pedido"></ul><div class="actions"><button class="secondary" id="back">Volver a editar</button><button class="plain" id="restart">Empezar otro pedido</button></div></div></div></main>
+<script>
+'use strict';
+const EXTRA_RATES=[120,135,145,165]; const BASE_CATEGORIES=[{"id":"Pizzas de 1 ingrediente","name":"Pizzas de 1 ingrediente","kind":"ingredient"},{"id":"Pizzas clásicas","name":"Pizzas clásicas","kind":"pizza"},{"id":"Pizzas especialidad","name":"Pizzas especialidad","kind":"pizza"},{"id":"Pizzas Signature","name":"Pizzas Signature","kind":"pizza"},{"id":"Entradas","name":"Entradas","kind":"item"},{"id":"Bebidas","name":"Bebidas","kind":"item"},{"id":"Postres","name":"Postres","kind":"item"},{"id":"Calzones","name":"Calzones","kind":"item"},{"id":"Menú infantil","name":"Menú infantil","kind":"item"},{"id":"Cups de salsa","name":"Cups de salsa","kind":"item"},{"id":"Rollitos y bordes","name":"Rollitos y bordes","kind":"item"}];
+const sizeNames=['Pequeña · 4 porciones','Mediana · 8 porciones','Grande · 10 porciones','Familiar · 12 porciones'];
+function pizzas(group,prices,flavors){return flavors.map(([id,name,desc])=>({id,group,name,desc,options:sizeNames.map((label,i)=>({label,price:prices[i]}))}));}
+function single(id,group,name,price){return {id,group,name,options:[{label:'',price}]};}
+function sided(id,group,name,small,medium){return {id,group,name,options:[{label:'Pequeño',price:small},{label:'Mediano',price:medium}]};}
+const ONE='Pizzas de 1 ingrediente', STANDARD=[425,895,995,1200];
+const baseProducts=[
+...pizzas('Pizzas de 1 ingrediente',[425,895,995,1200],[
+ ['pep','Pepperoni'],['jam','Jamón'],['polo','Pollo'],['salita','Salchicha italiana'],['salcer','Salchicha de cerdo'],
+ ['toc','Tocino'],['ceb','Cebolla'],['piv','Pimiento verde'],['tom','Tomate'],['ace','Aceitunas'],['que','Queso']]),
+...pizzas('Pizzas de 1 ingrediente',[425,895,995,1200],[['que2','2 quesos'],['que3','3 quesos']]),
+...pizzas('Pizzas clásicas',[495,925,null,1200],[
+ ['haw','Hawaiian','Jamón, piña y mozzarella.'],['piz','Pepperoni Pizzazz','Doble pepperoni, salsa de tomate y mozzarella.'],['veg','Vegetariana','Cebolla, pimiento verde, tomate, mozzarella, aceitunas negras y hongos.']]),
+...pizzas('Pizzas especialidad',[520,975,1245,1400],[
+ ['ita','Italiana','Pepperoni, salchicha italiana, mozzarella, hongos, aceitunas negras y orégano.'],['ny','New York, New York','Salchicha italiana, mozzarella, jamón canadiense, pimiento verde, cebolla y pepperoni.'],['chbbq','Chicken BBQ','Pollo, tocineta, cebolla, mozzarella y salsa BBQ.'],['spi','Spicy Italian','Pepperoni, doble porción de salchicha, mozzarella italiana y pimiento rojo triturado.'],['spa','Spinach Alfredo','Salsa Alfredo, mozzarella y espinaca.']]),
+...pizzas('Pizzas Signature',[540,1025,1395,1450],[
+ ['all','All the Meats','Pepperoni, salchicha, carne de cerdo, mozzarella, tocineta y jamón.'],['hhb','Hawaiian Chicken BBQ','Pollo, tocineta, piña, mozzarella, cebolla y salsa BBQ.'],['wrk','The Works','Salchicha italiana, jamón canadiense, hongos, mozzarella, pimiento verde, cebolla, aceitunas negras y pepperoni.'],['alf','Alfredo Delight','Jamón canadiense, tocineta, mozzarella, hongos y tomates.']]),
+sided('chs','Entradas','Cheesesticks',260,480),single('ppr','Entradas','Pepperoni Rolls',250),single('gpb','Entradas','Garlic Parmesan Breadsticks',395),
+single('wat','Bebidas','Botella de agua',60),single('r400','Bebidas','Refresco · 400 ml',80),single('r2l','Bebidas','Refresco · 2 L',200),
+sided('cin','Postres','Cinnapie',300,495),single('crol','Postres','Cinnamon Rolls',320),single('cook','Postres','Chocolate Chip Cookies',700),single('brow','Postres','Double Chocolate Chips Brownie',800),
+single('cjm','Calzones','Jamón y maíz',395),single('cpq','Calzones','Pepperoni y queso',395),single('hap','Menú infantil','Happy Face',295),
+...['salsa roja','Garlic','salsa parmesano'].map((s,i)=>({...single('cup'+i,'Cups de salsa','Cup de '+s,null),allowPending:true}))
+];
+let prices=Object.create(null), customIngredients=[];
+for(const p of baseProducts)if(p.group===ONE){p.baseEnabled=true;p.comboEnabled=true;p.extraEnabled=!['que2','que3'].includes(p.id);}
+let products=[...baseProducts];
+function expandCatalog(){return products.filter(x=>x.baseEnabled!==false).flatMap(x=>x.options.map((v,i)=>({id:x.id+'-'+i,productId:x.id,allowPending:x.allowPending===true,name:x.name+(v.label?' · '+v.label.split(' · ')[0]:''),price:getRate(x.id+'-'+i,v.price)})));}
+let catalog=expandCatalog();
+const defaultPromos=[
+ {id:'c1',name:'Combo 1',price:650,pizzas:[1],sides:['r400'],rolls:true,active:true},
+ {id:'c2',name:'Combo 2',price:1095,pizzas:[2],sides:['chs','r2l'],rolls:false,active:true},
+ {id:'c3',name:'Combo 3',price:1245,pizzas:[2,1],sides:['r2l'],rolls:false,active:true},
+ {id:'c4',name:'Combo 4',price:1395,pizzas:[2,1],sides:['r2l'],rolls:true,active:true},
+ {id:'c5',name:'Combo 5',price:1595,pizzas:[2,2],sides:['gpb','r2l'],rolls:false,active:true}
+];
+let livePromos=defaultPromos;
+let soldOut=new Set();
+let menuLoaded=false;
+let menuRevision=0, staleCart=false, staleCatalog=null;
+const productById=id=>products.find(x=>x.id===id);
+const sellable=id=>!soldOut.has(id);
+const defaultCrusts={'Borde de queso':'crust-cheese','Borde de Q y P':'crust-qp'};
+let crusts=new Map(Object.entries(defaultCrusts).map(([name,id])=>[name,{id,price:null}]));
+const crustId=name=>crusts.get(name)?.id;
+const crustRate=name=>{const c=crusts.get(name);return c?getRate(c.id,c.price):null;};
+const isPizza=p=>p.pizza??p.group.startsWith('Pizzas');
+const rollOptions=[['hams','Hams Rolls'],['ppr','Pepperoni Rolls']];
+const availableRolls=()=>rollOptions.filter(([id])=>sellable(id));
+const ingredientId=name=>products.find(x=>x.group===ONE&&x.name===name)?.id;
+function offerAvailable(p){
+ return p.active&&p.sides.every(sellable)&&(!p.pizzas.length||(p.includedExtras||[]).every(id=>sellable(id)&&productById(id)?.extraEnabled))&&(!p.rolls||availableRolls().length>0)&&(!p.pizzas.length||ingredientOfferIds(p.allowedIngredients??null).some(x=>sellable(x.id)));
+}
+function promoQuote(p,selections,roll){
+ if(!offerAvailable(p)||selections.length!==p.pizzas.length)return null;
+ if(p.rolls&&!availableRolls().some(([id])=>id===roll))return null;
+ const details=[],pending=[],deps=[...p.sides],receiptParts=[];let known=p.price;
+ const freeOptions=ingredientOfferIds(p.allowedIngredients??null).filter(x=>sellable(x.id));
+ const includedExtras=(p.includedExtras||[]).map(productById);
+ const extraOptions=paidExtraIds(p.allowedExtras??null).filter(x=>sellable(x.id)&&!includedExtras.some(i=>i.id===x.id));
+ for(const [i,s] of selections.entries()){
+  const size=p.pizzas[i],ids=[...new Set(s.flavors)];
+  if(!ids.length||ids.length>(p.includedCount??1)||!ids.every(id=>freeOptions.some(x=>x.id===id)))return null;
+  deps.push(...ids);
+  const lines=[ids.map(id=>productById(id).name).join(' + ')];
+  let desc='Pizza '+sizeNames[size].split(' · ')[0].toLowerCase()+': '+ids.map(id=>productById(id).name).join(' + ');
+  const crust=size===2&&crustId(s.crust)&&sellable(crustId(s.crust))?s.crust:'';
+  if(crust){desc+=' · '+crust;lines.push(crust);deps.push(crustId(crust));}
+  if(includedExtras.length){desc+=' · Incluye extra: '+includedExtras.map(x=>x.name).join(', ');lines.push('Extras incluidos: '+includedExtras.map(x=>x.name).join(', '));deps.push(...includedExtras.map(x=>x.id));}
+  const extras=[...new Set(s.extras)].map(name=>extraOptions.find(x=>x.name===name)).filter(Boolean);
+  if(extras.length){desc+=' · Extra: '+extras.map(x=>x.name).join(', ');lines.push('Extras: '+extras.map(x=>x.name).join(', '));deps.push(...extras.map(x=>x.id));}
+  const fee=computeFees(size,crust,extras);known+=fee.known;pending.push(...fee.pending);
+  details.push(desc);receiptParts.push({title:'Pizza '+(i+1)+' · '+sizeNames[size].split(' · ')[0],lines});
+ }
+ const sides=p.sides.map(id=>productById(id)?.name??id);
+ if(p.rolls){sides.push(rollOptions.find(([id])=>id===roll)[1]);deps.push(roll);}
+ if(sides.length){details.push(...sides);receiptParts.push({title:'Acompañantes y bebida',lines:sides});}
+ return {id:'promo:'+JSON.stringify([p.id,known,details]),name:p.name,details,receiptParts,pending:[...new Set(pending)],price:known,deps,promoId:p.id,promoSnapshot:JSON.stringify(p)};
+}
+function promoElement(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x;}
+function renderPromos(){
+ const root=byId('promo-cards');root.replaceChildren();
+ const show=livePromos.filter(p=>p.active);
+ if(!show.length){root.append(promoElement('p','No hay ofertas activas.'));return;}
+ for(const p of show){
+  const card=promoElement('details','','promo-card'),sum=promoElement('summary'),name=promoElement('strong',p.name),price=promoElement('b',money(p.price));sum.append(name,price);card.append(sum);root.append(card);
+  const body=promoElement('div','','promo-body');card.append(body);
+  const includes=[...p.pizzas.map(size=>'Pizza '+sizeNames[size].split(' · ')[0].toLowerCase()),...p.sides.map(id=>productById(id)?.name||id),...(p.rolls?['Hams Rolls o Pepperoni Rolls']:[])];
+  body.append(promoElement('p',includes.join(' + ')));if(p.description)body.append(promoElement('p',p.description));
+  if(!offerAvailable(p)){body.append(promoElement('p','No disponible ahora.','sold'));continue;}
+  const selects=[];
+  for(const [i,size] of p.pizzas.entries()){
+   const field=promoElement('fieldset','','promo-pizza'), legend=promoElement('legend','Pizza '+(i+1)+' · '+sizeNames[size]);field.append(legend);
+   const ui=promoElement('div','','maker-field');
+   const choices=ingredientOfferIds(p.allowedIngredients??null).filter(x=>sellable(x.id)),limit=p.includedCount??1;
+   let takeFlavors;
+   let lb;
+   if(limit===1){
+    lb=promoElement('label','Ingrediente incluido');const fl=promoElement('select');lb.append(fl);ui.append(lb);
+    fl.add(new Option('Elige un ingrediente',''));for(const ingredient of choices)fl.add(new Option(ingredient.name,ingredient.id));
+    takeFlavors=()=>fl.value?[fl.value]:[];
+   }else{
+    ui.append(promoElement('p','Elige de 1 a '+limit+' ingredientes incluidos'));
+    const free=promoElement('div','','extra-grid');ui.append(free);
+    for(const ingredient of choices){const l=promoElement('label'),i=promoElement('input');i.type='checkbox';i.value=ingredient.id;l.append(i,document.createTextNode(ingredient.name));free.append(l);}
+    takeFlavors=()=>[...free.querySelectorAll('input:checked')].map(i=>i.value);
+    free.addEventListener('change',()=>{const chosen=takeFlavors().length;for(const input of free.querySelectorAll('input'))input.disabled=!input.checked&&chosen>=limit;});
+   }
+   if(p.includedExtras?.length)ui.append(promoElement('p','Extras incluidos: '+p.includedExtras.map(id=>productById(id)?.name).filter(Boolean).join(', ')));
+   const cr=promoElement('select');
+   if(size===2){lb=promoElement('label','Borde opcional');cr.add(new Option('Sin borde adicional',''));for(const [label,c] of crusts)if(sellable(c.id))cr.add(new Option(label+rateHint(crustRate(label)),label));lb.append(cr);ui.append(lb);}
+   field.append(ui);
+   const extras=promoElement('details','','maker-extras'), es=promoElement('summary','Extras de pago'), grid=promoElement('div','','extra-grid');extras.append(es,grid);
+   const paid=paidExtraIds(p.allowedExtras??null).filter(x=>sellable(x.id)&&!(p.includedExtras||[]).includes(x.id));
+   for(const ex of paid){const label=promoElement('label'),input=promoElement('input');input.type='checkbox';input.value=ex.name;label.append(input,document.createTextNode(ex.name+rateHint(extraRate(size))));grid.append(label);}
+   if(paid.length)field.append(extras);body.append(field);selects.push({takeFlavors,cr,grid});
+  }
+  const rl=promoElement('select');
+  if(p.rolls){const lbl=promoElement('label','Elige los rollitos','maker-field promo-roll-label');for(const [id,n] of availableRolls())rl.add(new Option(n,id));lbl.append(rl);body.append(lbl);}
+  const button=promoElement('button','Agregar '+p.name,'primary'), status=promoElement('p','','maker-feedback');button.type='button';status.setAttribute('role','status');
+  const quote=()=>promoQuote(p,selects.map(({takeFlavors,cr,grid})=>({flavors:takeFlavors(),crust:cr.value,extras:[...grid.querySelectorAll('input:checked')].map(x=>x.value)})),rl.value);
+  function sync(){button.disabled=!quote();status.textContent='';}
+  body.addEventListener('change',sync);
+  button.addEventListener('click',()=>{const q=quote();if(!q||staleCart)return;const old=customCounts.get(q.id);if((old?.qty||0)>=20)return;customCounts.set(q.id,{...q,qty:(old?.qty||0)+1});update(q.name+' agregado.');status.textContent='Agregado a tu pedido.';});
+  body.append(button,status);sync();
+ }
+}
+
+const counts=Object.create(null);
+const customCounts=new Map();
+let pizzaProducts=products.filter(isPizza);
+let addonNames=products.filter(x=>x.group===ONE&&x.extraEnabled).map(x=>x.name);
+function ingredientOfferIds(list=null){return products.filter(x=>x.group===ONE&&x.comboEnabled&&x.baseEnabled&&(list===null||list.includes(x.id)));}
+function paidExtraIds(list=null){return products.filter(x=>x.group===ONE&&x.extraEnabled&&(list===null||list.includes(x.id)));}
+function getRate(key,fallback=null){return Object.hasOwn(prices,key)?prices[key]:fallback;}
+function extraRate(size){return getRate('extra:size:'+size,EXTRA_RATES[size]);}
+function pizzaBase(p,size){return getRate(p.id+'-'+size,p.options[size].price);}
+function computeFees(size,crust,extras){
+ let known=0;const pending=[];
+ if(crust){const value=crustRate(crust);if(value===null)pending.push('Cargo del borde');else known+=value;}
+ for(const p of extras){const value=extraRate(size);if(value===null)pending.push('Extra de '+p.name);else known+=value;}
+ return {known,pending};
+}
+function totalPart(base,fees){return base===null&&fees===0?null:(base??0)+fees;}
+function rateHint(value){return value===null?' · precio por confirmar':value===0?' · sin cargo':' · + '+money(value);}
+function syncData(data){
+ prices=Object.assign(Object.create(null),data.prices||{});customIngredients=data.ingredients||[];
+ const additions=customIngredients.map(i=>({...i,group:ONE,options:sizeNames.map((label,s)=>({label,price:STANDARD[s]}))}));
+ const cats=new Map([...BASE_CATEGORIES,...(data.categories||[])].map(x=>[x.id,x]));
+ const custom=(data.catalogItems||[]).filter(x=>cats.has(x.category)).map(x=>{
+  const c=cats.get(x.category),pizza=c.kind==='pizza';
+  return {...x,group:c.name,pizza,options:x.options.map((o,i)=>({label:pizza?sizeNames[i]:o.label,price:o.price}))};
+ });
+ crusts=new Map([...Object.entries(defaultCrusts).map(([name,id])=>[name,{id,price:null}]),...custom.filter(x=>x.role==='crust').map(x=>[x.name,{id:x.id,price:x.options[0].price}])]);
+ products=[...baseProducts,...additions,...custom.filter(x=>x.role!=='crust')];
+ for(const x of custom)if(!x.active)soldOut.add(x.id);
+ catalog=expandCatalog();
+ pizzaProducts=products.filter(p=>isPizza(p)&&p.baseEnabled!==false);
+ addonNames=paidExtraIds().map(p=>p.name);
+ for(const i of customIngredients)if(!i.active)soldOut.add(i.id);
+}
+function quoteHalves(a,b,size){
+ if(a.group!==ONE||b.group!==ONE)return {base:null,charge:0,note:''};
+ if(a.id===b.id)return {base:pizzaBase(a,size),charge:0,note:''};
+ if(a.id==='que'||b.id==='que')return {base:pizzaBase(a.id==='que'?b:a,size),charge:0,note:'Mitad de queso: sin recargo'};
+ const first=pizzaBase(a,size),second=pizzaBase(b,size),charge=extraRate(size);
+ // If the two flavors have different custom base prices, leave the base for caja.
+ return {base:first===second?first:null,charge,note:'Recargo por mitades'+(charge===null?' por confirmar':charge===0?': sin cargo':': + '+money(charge))};
+}
+function quotePizza({size,mode,first,second,crust,extras}){
+ if(!Number.isInteger(size)||size<0||size>=sizeNames.length)return null;
+ const a=pizzaProducts.find(p=>p.id===first),b=pizzaProducts.find(p=>p.id===second);
+ if(!a||!sellable(a.id)||(mode==='half'&&(!b||!sellable(b.id))))return null;
+ const split=mode==='half', sizeLabel=sizeNames[size].split(' · ')[0];
+ const chosenCrust=size===2&&crustId(crust)&&sellable(crustId(crust))?crust:'';
+ const chosenExtras=addonNames.filter(e=>extras.includes(e)&&sellable(ingredientId(e)));
+ const halves=split?quoteHalves(a,b,size):null;
+ const base=split?halves.base:pizzaBase(a,size);
+ const fee=computeFees(size,chosenCrust,chosenExtras.map(name=>productById(ingredientId(name))));
+ const pending=[];
+ if(base===null)pending.push(split?'Precio de mitad y mitad':'Precio de esta pizza');
+ if(halves?.charge===null)pending.push('Recargo por mitades');
+ pending.push(...fee.pending);
+ const details=[];
+ const receiptParts=[];
+ if(split){details.push('Mitad '+a.name+' / mitad '+b.name);receiptParts.push({title:'Mitades',lines:['½ '+a.name,'½ '+b.name]});}
+ if(halves?.note){details.push(halves.note);receiptParts[0].lines.push(halves.note);}
+ if(chosenCrust){details.push(chosenCrust);receiptParts.push({title:'Borde',lines:[chosenCrust.replace(/^Borde de /,'')]});}
+ if(chosenExtras.length){details.push('Extra: '+chosenExtras.join(', '));receiptParts.push({title:'Extras',lines:[chosenExtras.join(', ')]});}
+ const fees=fee.known+(halves?.charge??0);
+ const key='custom:'+JSON.stringify([size,mode,first,split?second:'',chosenCrust,chosenExtras,base,fees]);
+ return {id:key,name:(split?'Pizza mitad y mitad':a.name)+' · '+sizeLabel,details,receiptParts,pending,base,halfNote:halves?.note||'',price:totalPart(base,fees),deps:[a.id,...(split?[b.id]:[]),...(chosenCrust?[crustId(chosenCrust)]:[]),...chosenExtras.map(ingredientId)]};
+}
+function summarize(){
+ const base=(staleCatalog||catalog).filter(x=>counts[x.id]>0&&(x.price!==null||x.allowPending)).map(x=>({...x,qty:counts[x.id],deps:[x.productId],pending:x.price===null?['Precio del adicional']:[],details:[]}));
+ const items=[...base,...customCounts.values()].map(x=>({...x,unavailable:staleCart||x.deps.some(id=>!sellable(id))||!!(x.promoId&&!livePromos.some(p=>p.id===x.promoId&&offerAvailable(p)&&JSON.stringify(p)===x.promoSnapshot)),subtotal:x.price===null?null:x.price*x.qty}));
+ return {items,total:items.reduce((n,x)=>n+(x.subtotal??0),0),count:items.reduce((n,x)=>n+x.qty,0),hasPending:items.some(x=>x.pending.length>0),hasUnavailable:items.some(x=>x.unavailable)};
+}
+function removeLine(id){
+ if(customCounts.has(id)){const x=customCounts.get(id);if(x.qty===1)customCounts.delete(id);else x.qty-=1;return true;}
+ return change(id,-1);
+}
+function change(id,delta){if(![1,-1].includes(delta)||!(delta<0&&counts[id]>0)&&!catalog.some(x=>x.id===id&&(Number.isInteger(x.price)||x.allowPending)))return false;
+ if(delta>0&&staleCart)return false;if(delta>0&&!sellable(catalog.find(x=>x.id===id).productId))return false;const n=(counts[id]||0)+delta;if(n<0||n>20)return false;if(n)counts[id]=n;else delete counts[id];return true;}
+function clearCart(){for(const id of Object.keys(counts))delete counts[id];customCounts.clear();staleCart=false;staleCatalog=null;}
+const byId=id=>document.getElementById(id), locale=new Intl.NumberFormat('es-DO',{maximumFractionDigits:0}),money=n=>'RD$ '+locale.format(n);
+const layout=byId('catalog');
+const cards=new Map();
+function renderCatalog(){layout.replaceChildren();cards.clear();
+const order=products.filter(p=>p.baseEnabled!==false&&sellable(p.id));
+for(const group of [...new Set(order.map(x=>x.group))]){
+ const section=document.createElement('details');section.className='section';section.open=false;
+ const heading=document.createElement('summary');heading.textContent=group;section.append(heading);
+ const rows=document.createElement('div');rows.className='rows';section.append(rows);
+ for(const item of order.filter(x=>x.group===group)){
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML='<div class="item-info"><strong></strong><p class="desc" hidden></p><div class="variants"></div><span class="price catalog-price"></span></div><div class="stepper"><button type="button" data-delta="-1">−</button><span class="qty">0</span><button type="button" data-delta="1">+</button></div>';
+  row.querySelector('strong').textContent=item.name;
+  if(item.desc){const desc=row.querySelector('.desc');desc.hidden=false;desc.textContent=item.desc;}
+  const price=row.querySelector('.price'), [minus,plus]=row.querySelectorAll('button');
+  let select=null,crust=null,crustWrap=null;
+  const variant=()=>catalog.find(v=>v.id===item.id+'-'+(select?.value||'0'));
+  const canChooseCrust=()=>select?.value==='2'&&!!crust;
+  const picked=()=>canChooseCrust()?crust.value:'';
+  const quote=()=>picked()?quotePizza({size:2,mode:'whole',first:item.id,second:'',crust:picked(),extras:[]}):null;
+  const quantity=(v,q)=>q?(customCounts.get(q.id)?.qty||0):(counts[v.id]||0);
+  if(item.options.length>1){
+   select=document.createElement('select');select.autocomplete='off';select.className='size';select.setAttribute('aria-label','Tamaño de '+item.name);
+   for(const [i,v] of item.options.entries()){const opt=document.createElement('option');opt.value=i;opt.textContent=v.label+(getRate(item.id+'-'+i,v.price)===null?' (sin precio)':'');select.append(opt);}
+   select.addEventListener('change',()=>{if(crust&&select.value!=='2')crust.value='';update();});row.querySelector('.variants').append(select);
+  }
+  if(isPizza(item)&&select&&item.options.length>=3){
+   const choices=[...crusts].filter(([,c])=>sellable(c.id));
+   if(choices.length){
+    crustWrap=document.createElement('label');crustWrap.className='catalog-crust';crustWrap.textContent='Borde opcional';
+    crust=document.createElement('select');crust.className='size';crust.autocomplete='off';crust.setAttribute('aria-label','Borde para '+item.name);
+    crust.add(new Option('Sin borde adicional',''));
+    for(const [label] of choices)crust.add(new Option(label+rateHint(crustRate(label)),label));
+    crust.addEventListener('change',()=>update());crustWrap.hidden=true;crustWrap.append(crust);row.querySelector('.variants').append(crustWrap);
+   }
+  }
+  for(const [b,d] of [[minus,-1],[plus,1]])b.addEventListener('click',()=>{
+   const v=variant(),q=quote();
+   if(picked()){
+    if(!q||q.base===null)return;
+    const n=quantity(v,q)+d;
+    if(n<0||n>20||d>0&&staleCart)return;
+    if(n)customCounts.set(q.id,{...q,qty:n});else customCounts.delete(q.id);
+    update(q.name+' con '+picked().toLocaleLowerCase('es-DO')+': '+n+'.');
+   }else if(change(v.id,d))update(v.name+': '+quantity(v,null)+'.');
+  });
+  cards.set(item.id,{minus,plus,qty:row.querySelector('.qty'),price,variant,row,crustWrap,canChooseCrust,picked,quote,quantity});rows.append(row);
+ }
+ layout.append(section);
+}
+}
+renderCatalog();
+
+function drawLines(id,items,editable=false){
+ const list=byId(id);list.replaceChildren();
+ for(const x of items){
+  const li=document.createElement('li');li.className='line';const name=document.createElement('span');name.textContent=x.qty+' × '+x.name;
+  if(x.unavailable){const warn=document.createElement('small');warn.className='line-meta pending';warn.textContent='Ya no está disponible o la oferta cambió. Quita este artículo y vuelve a seleccionarlo.';name.append(warn);}
+  for(const detail of x.details){const l=document.createElement('small');l.className='line-meta';l.textContent=detail;name.append(l);}
+  if(x.pending.length){const l=document.createElement('small');l.className='line-meta pending';l.textContent=x.pending.join(' · ')+' por confirmar';name.append(l);}
+  if(editable){const rm=document.createElement('button');rm.className='rm';rm.type='button';rm.textContent='Quitar uno';rm.setAttribute('aria-label','Quitar uno: '+x.name);rm.addEventListener('click',()=>{removeLine(x.id);update(x.name+' actualizado.');const next=[...list.querySelectorAll('button')].find(x=>x.getAttribute('aria-label')===rm.getAttribute('aria-label'));(next||(byId('review').disabled?byId('maker-add'):byId('review'))).focus();});name.append(rm);}
+  const price=document.createElement('b');price.textContent=x.subtotal===null?'Por confirmar':money(x.subtotal);li.append(name,price);list.append(li);
+ }
+}
+function drawCash(items){
+ const list=byId('cash-lines');list.replaceChildren();
+ const node=(t,cls,txt)=>{const el=document.createElement(t);if(cls)el.className=cls;if(txt)el.textContent=txt;return el;};
+ for(const x of items){
+  const li=node('li','cash-card'),head=node('div','cash-line-head'),amount=node('div','cash-price',x.subtotal===null?'Por confirmar':money(x.subtotal));
+  if(x.pending.length&&x.subtotal!==null)amount.append(node('span','cash-price-small','Confirmado'));
+  head.append(node('span','cash-qty',x.qty+'×'),node('strong','cash-item',x.name),amount);li.append(head);
+  const parts=x.receiptParts||x.details.map(line=>({title:'',lines:[line]}));
+  if(parts.length){
+   const ul=node('ul','cash-parts');
+   for(const part of parts){const p=node('li','cash-part');if(part.title)p.append(node('strong','',part.title));for(const line of part.lines)p.append(node('span','',line));ul.append(p);}
+   li.append(ul);
+  }
+  if(x.pending.length)li.append(node('p','cash-pending','Por confirmar: '+x.pending.join(' · ')));
+  list.append(li);
+ }
+}
+const navKeys=['promos','pizza','menu'];
+function switchNav(key,focus=false){
+ for(const k of navKeys){const active=k===key,b=byId('tab-'+k);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;byId('panel-'+k).hidden=!active;}
+ if(focus)byId('tab-'+key).focus();
+}
+for(const [i,k] of navKeys.entries()){
+ const tab=byId('tab-'+k);tab.addEventListener('click',()=>switchNav(k));
+ tab.addEventListener('keydown',e=>{const map={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2};
+ if(!Object.hasOwn(map,e.key))return;e.preventDefault();switchNav(navKeys[map[e.key]],true);});
+}
+
+function drawAmount(total,hasPending,view){
+ const label=byId(view+'-label'),amount=byId(view+'-total'),note=byId(view+'-note');
+ label.textContent=hasPending?'Subtotal confirmado':'Total estimado';
+ amount.textContent=hasPending&&total===0?'Por confirmar':money(total);
+ amount.classList.toggle('total-only-pending',hasPending&&total===0);
+ note.hidden=!hasPending;
+}
+const mz=byId('maker-size'), mf=byId('maker-first'), ms=byId('maker-second'), mc=byId('maker-crust'), mx=byId('maker-extras');
+for(const [i,label] of sizeNames.entries())mz.add(new Option(label,String(i)));
+mz.value='1';
+
+function fillFlavor(select,initial){
+ select.replaceChildren();select.add(new Option('Elige un sabor',''));
+ for(const group of new Set(pizzaProducts.map(x=>x.group))){
+  const opt=document.createElement('optgroup');opt.label=group;
+  for(const p of pizzaProducts.filter(x=>x.group===group&&sellable(x.id)))opt.append(new Option(p.name,p.id));
+  select.append(opt);
+ }
+ select.value=initial;
+}
+fillFlavor(mf,'pep');fillFlavor(ms,'');
+function renderMakerExtras(){
+ const checked=new Set([...mx.querySelectorAll('input:checked')].map(x=>x.value));mx.replaceChildren();
+ for(const name of addonNames){
+  if(!sellable(ingredientId(name)))continue;
+  const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=name;box.checked=checked.has(name);const caption=document.createElement('span');
+  label.append(box,caption);mx.append(label);
+ }
+}
+renderMakerExtras();
+function makerValues(){return {size:Number(mz.value),mode:document.querySelector('[name="maker-mode"]:checked').value,first:mf.value,second:ms.value,crust:mc.value,extras:[...mx.querySelectorAll('input:checked')].map(x=>x.value)};}
+function syncCrustOptions(){
+ const selected=mc.value;mc.replaceChildren(new Option('Sin borde adicional',''));
+ for(const [name] of crusts)mc.add(new Option(name,name));
+ if(crusts.has(selected))mc.value=selected;
+}
+function drawMaker(){
+ for(const opt of mc.options)if(opt.value){opt.disabled=!sellable(crustId(opt.value));opt.textContent=opt.value+rateHint(crustRate(opt.value));}if(mc.selectedOptions[0]?.disabled)mc.value='';
+ for(const input of mx.querySelectorAll('input')){input.nextElementSibling.textContent=input.value+rateHint(extraRate(Number(mz.value)));input.disabled=!sellable(ingredientId(input.value));if(input.disabled)input.checked=false;input.parentElement.hidden=input.disabled;}
+ const cfg=makerValues(),split=cfg.mode==='half';byId('maker-second-wrap').hidden=!split;byId('maker-crust-wrap').hidden=cfg.size!==2;
+ if(cfg.size!==2)mc.value='';
+ byId('maker-first-label').textContent=split?'3. Primera mitad':'3. Sabor';
+ if(!split){byId('maker-first-wrap').classList.add('wide');}else byId('maker-first-wrap').classList.remove('wide');
+ const q=quotePizza(makerValues()), basePending=q&&q.base===null&&!split;
+ byId('maker-subtotal').textContent=q?(q.price===null?'Precio de la pizza: por confirmar':q.pending.length?'Subtotal confirmado: '+money(q.price):'Precio: '+money(q.price)):(split?'Selecciona los dos sabores.':'Selecciona un sabor.');
+ const halfCharge=byId('maker-half-charge');halfCharge.hidden=!q?.halfNote;halfCharge.textContent=q?.halfNote||'';
+ const note=byId('maker-pending');note.hidden=!q?.pending.length;
+ note.textContent=q?.pending.length?q.pending.join(' · ')+'. Se confirma en caja.':'';
+ byId('maker-add').disabled=!q||basePending;
+}
+byId('maker-add').addEventListener('click',()=>{
+ const cfg=makerValues(),q=quotePizza(cfg);
+ if(!q||staleCart||(q.base===null&&cfg.mode!=='half'))return;
+ const old=customCounts.get(q.id);if((old?.qty||0)>=20){byId('maker-feedback').textContent='Ya tienes 20 pizzas con esa configuración.';return;}
+ customCounts.set(q.id,{...q,qty:(old?.qty||0)+1});
+ byId('maker-feedback').textContent='Agregada a tu pedido.'; update(q.name+' agregada.');
+});
+document.querySelector('.pizza-maker').addEventListener('change',()=>{byId('maker-feedback').textContent='';drawMaker();});
+drawMaker();
+let lastReview=null;
+function update(announcement=''){
+ const {items,total,count,hasPending,hasUnavailable}=summarize();if(count===0){staleCart=false;staleCatalog=null;}
+ const clear=byId('clear-changed');clear.hidden=!staleCart;
+ for(const row of cards.values()){
+  const v=row.variant(),q=row.quote(),n=row.quantity(v,q),border=row.picked();
+  if(row.crustWrap)row.crustWrap.hidden=!row.canChooseCrust();
+  row.qty.textContent=n;row.minus.disabled=n===0;
+  row.plus.disabled=staleCart||n===20||!sellable(v.productId)||(border?!q||q.base===null:v.price===null&&!v.allowPending);
+  row.row.hidden=!sellable(v.productId);
+  const partial=!!q?.pending.length;const current=q?q.price:v.price;
+  row.price.textContent=v.price===null||current===null?'Precio por confirmar':money(current)+(partial?' + borde por confirmar':'');
+  row.price.classList.toggle('pending',v.price===null||partial);
+  const label=v.name+(border?' con '+border.toLocaleLowerCase('es-DO'):'');
+  row.minus.setAttribute('aria-label','Quitar '+label);row.plus.setAttribute('aria-label','Agregar '+label);
+ }
+ drawLines('summary-lines',items,true);byId('empty').hidden=count>0;drawAmount(total,hasPending,'summary');if(staleCart){byId('summary-label').textContent='Pedido por actualizar';byId('summary-total').textContent='—';}
+ byId('bar-total').textContent=hasPending?(total>0?money(total)+' + pendientes':'Precio por confirmar'):money(total);byId('bar-count').textContent=count===1?'1 artículo':count+' artículos';
+ byId('review').disabled=byId('review-mobile').disabled=count===0||hasUnavailable;
+ if(announcement)byId('live').textContent=announcement+(hasPending?' Hay cargos por confirmar.':' Total estimado: '+money(total)+'.');
+}
+async function cashView(trigger){if(!(await refreshMenu(true)))return;if(summarize().hasUnavailable){byId('stock-warning').hidden=false;byId('stock-warning').textContent='Cambió la disponibilidad de tu pedido. Quita lo marcado y elige de nuevo.';return;}const {items,total,count,hasPending}=summarize();if(!count)return;lastReview=trigger;drawCash(items);drawAmount(total,hasPending,'cash');byId('builder').hidden=true;byId('cash').hidden=false;window.scrollTo(0,0);byId('cash-title').focus({preventScroll:true});}
+function buildView(){byId('cash').hidden=true;byId('builder').hidden=false;if(lastReview&&!lastReview.disabled)lastReview.focus();else document.querySelector('.menu-nav [aria-selected=true]').focus();}
+for(const id of ['review','review-mobile'])byId(id).addEventListener('click',e=>cashView(e.currentTarget));
+byId('back').addEventListener('click',buildView);
+byId('clear-changed').addEventListener('click',()=>{clearCart();byId('stock-warning').hidden=true;update('Pedido nuevo.');byId('maker-size').focus();});
+byId('restart').addEventListener('click',()=>{clearCart();update('Pedido nuevo.');buildView();window.scrollTo(0,0);});
+
+async function refreshMenu(beforeCash=false){
+ try{
+  const r=await fetch('/api/menu',{cache:'no-store'});if(!r.ok)throw Error('No disponible');
+  const data=await r.json();
+  const changed=!menuLoaded||menuRevision!==data.revision;
+  if(changed){
+   if(menuRevision!==data.revision&&summarize().count&&!staleCart){staleCart=true;staleCatalog=catalog;}
+   livePromos=Array.isArray(data.promos)?data.promos:defaultPromos;
+   soldOut=new Set(data.soldOut||[]);syncData(data);renderCatalog();renderMakerExtras();syncCrustOptions();
+   const first=mf.value,second=ms.value;
+   fillFlavor(mf,first);fillFlavor(ms,second);drawMaker();renderPromos();update();
+  }
+  menuLoaded=true;menuRevision=data.revision;
+  return true;
+ }catch(e){
+  if(beforeCash){const w=byId('stock-warning');w.textContent='No pude verificar disponibilidad. Recarga el menú antes de mostrar el pedido en caja.';w.hidden=false;w.scrollIntoView({block:'center'});}
+  return false;
+ }
+}
+renderPromos();refreshMenu();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&byId('cash').hidden)refreshMenu();});
+
+window.addEventListener('pageshow',()=>{drawMaker();update();});
+update();
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66944c3ad24253f',t:'MTc5NjcwNjY3OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66944c3ad24253f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
